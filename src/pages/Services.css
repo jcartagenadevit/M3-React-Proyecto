@@ -1,0 +1,35 @@
+.services-page {
+  padding-block: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.services-page__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.45), transparent 50%),
+    var(--color-navy);
+  color: #cbd5e1;
+}
+
+.services-page__cta-title {
+  color: #fff;
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 800;
+}
+
+.services-page__cta-text {
+  margin-top: var(--space-xs);
+}
+
+@media (min-width: 768px) {
+  .services-page__cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

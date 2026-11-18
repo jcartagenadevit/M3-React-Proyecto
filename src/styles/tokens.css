@@ -1,0 +1,79 @@
+/* Design tokens ported from the base TechFix Agenda project (style.css :root). */
+:root {
+  /* Brand */
+  --color-navy: #0f172a;
+  --color-navy-2: #1e293b;
+  --color-blue: #3b82f6;
+  --color-violet: #8b5cf6;
+  --color-pink: #ec4899;
+  --brand-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+
+  /* Surfaces and text */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-strong: #0f172a;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --text-inverted: #e2e8f0;
+
+  /* Actions (AA contrast with white text) */
+  --btn-primary: #2563eb;
+  --btn-primary-hover: #1d4ed8;
+  --btn-primary-active: #1e40af;
+  --disabled-bg: #e2e8f0;
+  --disabled-text: #64748b;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.45);
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+
+  /* Status palettes (bg / border / text) */
+  --success-bg: #ecfdf5;
+  --success-border: #059669;
+  --success-text: #065f46;
+  --info-bg: #eff6ff;
+  --info-border: #2563eb;
+  --info-text: #1e3a8a;
+  --warning-bg: #fffbeb;
+  --warning-border: #d97706;
+  --warning-text: #78350f;
+  --error-bg: #fef2f2;
+  --error-border: #dc2626;
+  --error-text: #7f1d1d;
+
+  /* Priority badges map onto status palettes */
+  --priority-low-bg: var(--success-bg);
+  --priority-low-text: var(--success-text);
+  --priority-low-dot: var(--success-border);
+  --priority-medium-bg: var(--info-bg);
+  --priority-medium-text: var(--info-text);
+  --priority-medium-dot: var(--info-border);
+  --priority-high-bg: var(--warning-bg);
+  --priority-high-text: var(--warning-text);
+  --priority-high-dot: var(--warning-border);
+  --priority-critical-bg: var(--error-bg);
+  --priority-critical-text: var(--error-text);
+  --priority-critical-dot: var(--error-border);
+
+  /* Spacing, radius, shadows */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.12);
+  --shadow-card-hover: 0 20px 40px rgba(15, 23, 42, 0.18);
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}

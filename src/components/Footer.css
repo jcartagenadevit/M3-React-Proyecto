@@ -1,0 +1,29 @@
+.site-footer {
+  margin-top: var(--space-xl);
+  background: var(--color-navy);
+  color: #cbd5e1;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block: var(--space-lg);
+}
+
+.site-footer__brand {
+  color: #fff;
+  font-weight: 800;
+}
+
+.site-footer__text {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

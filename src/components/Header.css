@@ -1,0 +1,151 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+
+/* Mobile first: brand + menu toggle on one row, nav as a collapsible full-width list. */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: 0.75rem;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.site-header__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+.site-header__name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.site-header__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+}
+
+.site-header__toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.site-header__nav {
+  display: none;
+  width: 100%;
+}
+
+.site-header__nav--open {
+  display: block;
+}
+
+.site-header__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  list-style: none;
+}
+
+.site-header__link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-inverted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-header__link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.site-header__link--active {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+.site-header__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding-inline: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* Desktop: hide the toggle and show all tabs in a row (keep in sync with DESKTOP_QUERY). */
+@media (min-width: 1024px) {
+  .site-header__inner {
+    flex-wrap: nowrap;
+    min-height: 4.5rem;
+    padding-block: 0;
+  }
+
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-header__nav,
+  .site-header__nav--open {
+    display: block;
+    width: auto;
+  }
+
+  .site-header__list {
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .site-header__link {
+    display: inline-flex;
+    width: auto;
+  }
+}
