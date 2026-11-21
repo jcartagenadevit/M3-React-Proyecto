@@ -32,3 +32,5 @@ dist-ssr
 agent-harness-kit.config.local.json
 .env
 .env.*
+
+.harness/
