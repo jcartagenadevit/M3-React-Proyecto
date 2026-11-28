@@ -35,7 +35,7 @@ export default function AiDiagnosticPanel() {
         borderRadius: '10px',
       }}
     >
-      <h2>Asistente de Diagnóstico IA (TechFix v1.0)</h2>
+      <h2>Asistente de Diagnóstico IA (TechFix v2.0 - CI/CD)</h2>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <input
           type="text"
