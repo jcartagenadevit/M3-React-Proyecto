@@ -7,6 +7,7 @@ import Services from './pages/Services'
 import Industries from './pages/Industries'
 import Certifications from './pages/Certifications'
 import CreateTicket from './pages/CreateTicket'
+import AiDiagnosticPanel from './components/AiDiagnosticPanel'
 import Dashboard from './pages/Dashboard'
 
 function App() {
@@ -52,7 +53,7 @@ function App() {
         {page === 'services' && <Services onNavigate={navigate} />}
         {page === 'industries' && <Industries />}
         {page === 'certifications' && <Certifications />}
-        {page === 'create' && <CreateTicket onCreate={handleCreate} onNavigate={navigate} />}
+        {page === 'create' && (<> <CreateTicket onCreate={handleCreate} onNavigate={navigate} /> <AiDiagnosticPanel /> </>)}
         {page === 'dashboard' && (
           <Dashboard
             tickets={tickets}

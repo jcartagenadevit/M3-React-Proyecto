@@ -76,3 +76,57 @@ The agent harness runs a health check before and after each task. The check is `
 
 - Windows: `health.bat` (run it from the project root)
 - macOS / Linux: `./health.sh`
+
+---
+
+## AI Integration & Cloud Deployment
+
+This module extends **TechFix Agenda** with an AI-assisted diagnostic panel, automated CI/CD validation via GitHub Actions, and static cloud hosting on Amazon S3.
+
+### 1. Installation
+
+**Requirements:**
+- Node.js LTS (`>= 22.22.0`)
+- `pnpm` (`11.x`)
+
+```bash
+# Install dependencies
+pnpm install
+
+# Run the development server locally
+pnpm run dev
+
+# Run static code analysis (oxlint)
+pnpm run lint
+
+# Generate the production build (dist/ folder)
+pnpm run build
+
+# Preview the production build locally
+pnpm run preview
+
+### 2. Public Configuration
+
+The application only requires public, build-time environment variables managed through Vite. A reference template is provided in `.env.example`:
+
+```env
+VITE_AI_API_URL=mock://techfix-ai
+```
+
+> **Security note:** No API keys, tokens, or private credentials are stored in the frontend code or committed to this repository. Deployment credentials for AWS are managed exclusively through **GitHub Secrets** and **GitHub Variables**.
+
+### 3. Architecture
+
+- **Frontend:** Single Page Application (SPA) built with React 19, TypeScript, and Vite. Running `pnpm run build` compiles the app into static assets inside `dist/` (no backend code is bundled).
+- **AI Service / Mock Provider:** A decoupled service (`src/services/aiService.ts`) consumed by `src/components/AiDiagnosticPanel.tsx`. It currently operates using a structured **mock provider** that validates user inputs before processing, returns a typed diagnostic response (diagnosis, priority, estimated time, and recommendations), validates the output schema before rendering, and catches failures with controlled UI error messages.
+- **CI/CD & Deployment Flow (`git push` → Hosting):**
+  1. **Trigger:** Pushing or opening a Pull Request to `main` triggers the GitHub Actions workflow (`.github/workflows/ci.yml`).
+  2. **Install & Validate:** The pipeline sets up Node.js 22 and `pnpm`, runs `pnpm install --frozen-lockfile`, and validates code quality with `oxlint` (`pnpm run lint`).
+  3. **Build & Artifact:** TypeScript type-checking and Vite bundling (`pnpm run build`) generate `dist/`, which is uploaded as a build artifact (`techfix-dist-build`).
+  4. **Hosting & CDN Readiness:** On direct `push` events to `main`, the `deploy-s3` job downloads the artifact and syncs it to an **Amazon S3** bucket configured for static website hosting (ready to be fronted by a CDN such as Amazon CloudFront).
+
+### 4. Limitations
+
+- **HTTP-only S3 Endpoint:** Amazon S3 static website endpoints serve traffic over HTTP only. Enabling HTTPS, custom domains, and edge caching requires adding a CDN layer (e.g., Amazon CloudFront with an ACM SSL certificate).
+- **AWS Academy Learner Lab Constraints:** Temporary session credentials expire once the lab session ends, requiring manual updates in GitHub Secrets before triggering new automated deployments.
+- **Simulated AI Provider:** The diagnostic feature currently runs against a structured mock service to guarantee availability and prevent exposing private API keys on the client side. A production rollout would require a dedicated backend proxy (e.g., AWS API Gateway + Lambda or a Node.js API) to securely communicate with an external LLM provider.
